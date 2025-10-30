@@ -1,0 +1,499 @@
+// ...existing code...
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>eLearning - Dashboard</title>
+  <style>
+    :root{
+      --bg:#f5f7fb; --card:#ffffff; --accent:#3b82f6; --muted:#6b7280;
+      --shadow: 0 6px 18px rgba(20,23,39,0.08);
+      font-family: Inter, system-ui, Arial, sans-serif;
+    }
+    html,body{height:100%; margin:0; background:var(--bg); color:#111827}
+    .app{display:flex; min-height:100vh}
+    /* Sidebar */
+    .sidebar{width:260px; background:linear-gradient(180deg,#fff,#f8fafc); padding:20px; box-shadow:var(--shadow)}
+    .logo{font-weight:700; color:var(--accent); margin-bottom:18px}
+    .nav{display:flex; flex-direction:column; gap:6px}
+    .nav a{padding:10px 12px; border-radius:8px; color:var(--muted); text-decoration:none; display:flex; align-items:center; gap:10px}
+    .nav a.active{background:rgba(59,130,246,0.08); color:var(--accent); font-weight:600}
+    .course-card{background:var(--card); padding:14px; border-radius:8px; margin-top:16px; box-shadow:var(--shadow)}
+    .course-list{margin-top:12px; display:flex; flex-direction:column; gap:8px}
+    .course-item{display:flex; justify-content:space-between; align-items:center; gap:10px}
+    .progress{height:8px; background:#eef2ff; border-radius:8px; overflow:hidden; width:70%}
+    .progress > i{display:block; height:100%; background:var(--accent); width:40%}
+    /* Main */
+    .main{flex:1; padding:28px; display:flex; flex-direction:column; gap:18px}
+    .topbar{display:flex; justify-content:space-between; align-items:center}
+    .search{display:flex; gap:8px; align-items:center}
+    .search input{padding:10px 12px; border-radius:10px; border:1px solid #e5e7eb}
+    .profile{display:flex; gap:12px; align-items:center}
+    .content{display:grid; grid-template-columns: 1fr 340px; gap:20px; align-items:start}
+    .panel{background:var(--card); padding:18px; border-radius:12px; box-shadow:var(--shadow)}
+    .video{background:#000; height:320px; border-radius:8px; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:600}
+    .tabs{display:flex; gap:8px; margin-top:12px}
+    .tabs button{padding:8px 12px; border-radius:8px; border:0; background:#f3f4f6; cursor:pointer}
+    .tabs button.active{background:var(--accent); color:#fff}
+    .lesson-list{margin-top:12px; display:flex; flex-direction:column; gap:8px; max-height:320px; overflow:auto}
+    .lesson{display:flex; gap:10px; align-items:center; padding:10px; border-radius:8px; cursor:pointer}
+    .lesson:hover{background:#f8fafc}
+    .lesson .time{margin-left:auto; color:var(--muted); font-size:13px}
+    .resource{display:flex; gap:10px; align-items:center; font-size:14px}
+    footer{margin-top:auto; padding:18px; text-align:center; color:var(--muted); font-size:13px}
+    @media(max-width:980px){
+      .app{flex-direction:column}
+      .sidebar{width:100%; display:flex; flex-direction:row; gap:12px; overflow:auto}
+      .content{grid-template-columns:1fr}
+      .main{padding:16px}
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="logo">eLearning</div>
+      <nav class="nav">
+        <a class="active" href="#">Dashboard</a>
+        <a href="#">Courses</a>
+        <a href="#">Certificates</a>
+        <a href="#">Settings</a>
+      </nav>
+
+      <div class="course-card">
+        <strong>My Courses</strong>
+        <div class="course-list">
+          <div class="course-item">
+            <div>
+              <div style="font-weight:600">Design Basics</div>
+              <div style="font-size:13px; color:var(--muted)">UI / UX • 8 lessons</div>
+            </div>
+            <div style="width:40%">
+              <div class="progress"><i style="width:58%"></i></div>
+            </div>
+          </div>
+          <div class="course-item">
+            <div>
+              <div style="font-weight:600">JavaScript Intros</div>
+              <div style="font-size:13px; color:var(--muted)">Programming • 14 lessons</div>
+            </div>
+            <div style="width:40%">
+              <div class="progress"><i style="width:24%"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:12px; font-size:13px; color:var(--muted)">
+        Tips: klik lesson untuk melihat detail atau mulai kuis.
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div class="search">
+          <input placeholder="Cari kursus atau materi..." />
+        </div>
+        <div class="profile">
+          <div style="text-align:right">
+            <div style="font-weight:700">Faizil</div>
+            <div style="font-size:13px; color:var(--muted)">Mahasiswa</div>
+          </div>
+          <div style="width:44px; height:44px; background:#eef2ff; border-radius:10px; display:flex; align-items:center; justify-content:center; color:var(--accent)">F</div>
+        </div>
+      </div>
+
+      <section class="content">
+        <div>
+          <div class="panel">
+            <div style="display:flex; justify-content:space-between; align-items:center">
+              <div>
+                <div style="font-size:18px; font-weight:700">Design Basics — Modul 1</div>
+                <div style="color:var(--muted); font-size:13px; margin-top:4px">Pengantar desain antarmuka dan prinsip dasar</div>
+              </div>
+              <div style="text-align:right">
+                <div style="font-size:12px; color:var(--muted)">Progress</div>
+                <div style="font-weight:700; font-size:16px">58%</div>
+              </div>
+            </div>
+
+            <div class="video" id="video">
+              Video / Presentation (placeholder)
+            </div>
+
+            <div class="tabs" role="tablist">
+              <button class="active" data-tab="lessons">Lessons</button>
+              <button data-tab="resources">Resources</button>
+              <button data-tab="quiz">Quiz</button>
+            </div>
+
+            <div id="tab-content">
+              <div id="lessons" class="tab active">
+                <div class="lesson-list" id="lessons-list">
+                  <div class="lesson" data-idx="1">
+                    <div style="width:10px; height:10px; background:var(--accent); border-radius:50%"></div>
+                    <div>
+                      <div style="font-weight:600">1. Pengenalan UI</div>
+                      <div style="font-size:13px; color:var(--muted)">Konsep, contoh & sejarah</div>
+                    </div>
+                    <div class="time">05:12</div>
+                  </div>
+                  <div class="lesson" data-idx="2">
+                    <div style="width:10px; height:10px; background:#e5e7eb; border-radius:50%"></div>
+                    <div>
+                      <div style="font-weight:600">2. Prinsip Desain</div>
+                      <div style="font-size:13px; color:var(--muted)">Alignment, hierarchy, contrast</div>
+                    </div>
+                    <div class="time">09:20</div>
+                  </div>
+                  <div class="lesson" data-idx="3">
+                    <div style="width:10px; height:10px; background:#e5e7eb; border-radius:50%"></div>
+                    <div>
+                      <div style="font-weight:600">3. Warna & Tipografi</div>
+                      <div style="font-size:13px; color:var(--muted)">Pemilihan palet & font</div>
+                    </div>
+                    <div class="time">07:45</div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="resources" class="tab" style="display:none">
+                <div style="display:flex; flex-direction:column; gap:10px; margin-top:12px">
+                  <div class="resource"><strong>Slide Modul 1</strong><span style="margin-left:auto;color:var(--muted)">PDF</span></div>
+                  <div class="resource"><strong>Assets (SVG, PNG)</strong><span style="margin-left:auto;color:var(--muted)">ZIP</span></div>
+                </div>
+              </div>
+
+              <div id="quiz" class="tab" style="display:none">
+                <div style="margin-top:12px">
+                  <div style="font-weight:700">Quiz: Dasar Desain</div>
+                  <div style="margin-top:8px; color:var(--muted)">3 soal • 10 menit</div>
+                  <button id="startQuiz" style="margin-top:12px; padding:10px 14px; border-radius:8px; border:0; background:var(--accent); color:#fff; cursor:pointer">Mulai Quiz</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside>
+          <div class="panel">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px">
+              <div style="font-weight:700">Course Info</div>
+              <div style="color:var(--muted); font-size:13px">Level: Pemula</div>
+            </div>
+            <div style="font-size:14px; color:var(--muted)">Durasi: 2 jam • Bahasa: Indonesia</div>
+
+            <div style="margin-top:12px; font-weight:700">Upcoming</div>
+            <div style="margin-top:8px; color:var(--muted); font-size:13px">Live Q&A • Jumat, 15:00</div>
+
+            <div style="margin-top:14px">
+              <button id="markComplete" style="width:100%; padding:10px; border-radius:8px; border:0; background:#10b981; color:#fff; cursor:pointer">Tandai Selesai</button>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-top:12px">
+            <div style="font-weight:700">Catatan Cepat</div>
+            <textarea id="notes" placeholder="Catatan tentang materi..." style="width:100%; margin-top:8px; height:110px; padding:10px; border-radius:8px; border:1px solid #e5e7eb"></textarea>
+          </div>
+        </aside>
+      </section>
+
+      <footer>
+        © 2025 eLearning • Buat tampilan cepat untuk prototipe.
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // Tab switching
+    document.querySelectorAll('.tabs button').forEach(b=>{
+      b.addEventListener('click', ()=> {
+        document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));
+        b.classList.add('active');
+        const tab = b.dataset.tab;
+        document.querySelectorAll('.tab').forEach(t=> t.style.display='none');
+        document.getElementById(tab).style.display = 'block';
+      });
+    });
+
+    // Lesson click -> simulate loading video/content
+    document.querySelectorAll('.lesson').forEach(l=>{
+      l.addEventListener('click', ()=> {
+        document.querySelectorAll('.lesson').forEach(x=>{
+          x.style.background = '';
+        });
+        l.style.background = '#eef2ff';
+        const title = l.querySelector('div:nth-child(2) > div').innerText;
+        const time = l.querySelector('.time').innerText;
+        const video = document.getElementById('video');
+        video.innerText = title + " • " + time;
+      });
+    });
+
+    // Mark complete -> example progress increase
+    document.getElementById('markComplete').addEventListener('click', ()=>{
+      const prog = document.querySelector('.course-list .progress i');
+      let cur = parseInt(prog.style.width || '58%');
+      cur = isNaN(cur) ? 58 : parseInt(cur);
+      cur = Math.min(100, cur + 10);
+      prog.style.width = cur + '%';
+      alert('Progress diperbarui: ' + cur + '%');
+    });
+
+    // Start quiz
+    document.getElementById('startQuiz').addEventListener('click', ()=> {
+      alert('Mulai quiz — buat fitur quiz untuk melanjutkan prototipe.');
+    });
+  </script>
+</body>
+</html>
+```// filepath: c:\Users\Faizil\Documents\eLearning\index.html
+// ...existing code...
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>eLearning - Dashboard</title>
+  <style>
+    :root{
+      --bg:#f5f7fb; --card:#ffffff; --accent:#3b82f6; --muted:#6b7280;
+      --shadow: 0 6px 18px rgba(20,23,39,0.08);
+      font-family: Inter, system-ui, Arial, sans-serif;
+    }
+    html,body{height:100%; margin:0; background:var(--bg); color:#111827}
+    .app{display:flex; min-height:100vh}
+    /* Sidebar */
+    .sidebar{width:260px; background:linear-gradient(180deg,#fff,#f8fafc); padding:20px; box-shadow:var(--shadow)}
+    .logo{font-weight:700; color:var(--accent); margin-bottom:18px}
+    .nav{display:flex; flex-direction:column; gap:6px}
+    .nav a{padding:10px 12px; border-radius:8px; color:var(--muted); text-decoration:none; display:flex; align-items:center; gap:10px}
+    .nav a.active{background:rgba(59,130,246,0.08); color:var(--accent); font-weight:600}
+    .course-card{background:var(--card); padding:14px; border-radius:8px; margin-top:16px; box-shadow:var(--shadow)}
+    .course-list{margin-top:12px; display:flex; flex-direction:column; gap:8px}
+    .course-item{display:flex; justify-content:space-between; align-items:center; gap:10px}
+    .progress{height:8px; background:#eef2ff; border-radius:8px; overflow:hidden; width:70%}
+    .progress > i{display:block; height:100%; background:var(--accent); width:40%}
+    /* Main */
+    .main{flex:1; padding:28px; display:flex; flex-direction:column; gap:18px}
+    .topbar{display:flex; justify-content:space-between; align-items:center}
+    .search{display:flex; gap:8px; align-items:center}
+    .search input{padding:10px 12px; border-radius:10px; border:1px solid #e5e7eb}
+    .profile{display:flex; gap:12px; align-items:center}
+    .content{display:grid; grid-template-columns: 1fr 340px; gap:20px; align-items:start}
+    .panel{background:var(--card); padding:18px; border-radius:12px; box-shadow:var(--shadow)}
+    .video{background:#000; height:320px; border-radius:8px; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:600}
+    .tabs{display:flex; gap:8px; margin-top:12px}
+    .tabs button{padding:8px 12px; border-radius:8px; border:0; background:#f3f4f6; cursor:pointer}
+    .tabs button.active{background:var(--accent); color:#fff}
+    .lesson-list{margin-top:12px; display:flex; flex-direction:column; gap:8px; max-height:320px; overflow:auto}
+    .lesson{display:flex; gap:10px; align-items:center; padding:10px; border-radius:8px; cursor:pointer}
+    .lesson:hover{background:#f8fafc}
+    .lesson .time{margin-left:auto; color:var(--muted); font-size:13px}
+    .resource{display:flex; gap:10px; align-items:center; font-size:14px}
+    footer{margin-top:auto; padding:18px; text-align:center; color:var(--muted); font-size:13px}
+    @media(max-width:980px){
+      .app{flex-direction:column}
+      .sidebar{width:100%; display:flex; flex-direction:row; gap:12px; overflow:auto}
+      .content{grid-template-columns:1fr}
+      .main{padding:16px}
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="logo">eLearning</div>
+      <nav class="nav">
+        <a class="active" href="#">Dashboard</a>
+        <a href="#">Courses</a>
+        <a href="#">Certificates</a>
+        <a href="#">Settings</a>
+      </nav>
+
+      <div class="course-card">
+        <strong>My Courses</strong>
+        <div class="course-list">
+          <div class="course-item">
+            <div>
+              <div style="font-weight:600">Design Basics</div>
+              <div style="font-size:13px; color:var(--muted)">UI / UX • 8 lessons</div>
+            </div>
+            <div style="width:40%">
+              <div class="progress"><i style="width:58%"></i></div>
+            </div>
+          </div>
+          <div class="course-item">
+            <div>
+              <div style="font-weight:600">JavaScript Intros</div>
+              <div style="font-size:13px; color:var(--muted)">Programming • 14 lessons</div>
+            </div>
+            <div style="width:40%">
+              <div class="progress"><i style="width:24%"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:12px; font-size:13px; color:var(--muted)">
+        Tips: klik lesson untuk melihat detail atau mulai kuis.
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div class="search">
+          <input placeholder="Cari kursus atau materi..." />
+        </div>
+        <div class="profile">
+          <div style="text-align:right">
+            <div style="font-weight:700">Faizil</div>
+            <div style="font-size:13px; color:var(--muted)">Mahasiswa</div>
+          </div>
+          <div style="width:44px; height:44px; background:#eef2ff; border-radius:10px; display:flex; align-items:center; justify-content:center; color:var(--accent)">F</div>
+        </div>
+      </div>
+
+      <section class="content">
+        <div>
+          <div class="panel">
+            <div style="display:flex; justify-content:space-between; align-items:center">
+              <div>
+                <div style="font-size:18px; font-weight:700">Design Basics — Modul 1</div>
+                <div style="color:var(--muted); font-size:13px; margin-top:4px">Pengantar desain antarmuka dan prinsip dasar</div>
+              </div>
+              <div style="text-align:right">
+                <div style="font-size:12px; color:var(--muted)">Progress</div>
+                <div style="font-weight:700; font-size:16px">58%</div>
+              </div>
+            </div>
+
+            <div class="video" id="video">
+              Video / Presentation (placeholder)
+            </div>
+
+            <div class="tabs" role="tablist">
+              <button class="active" data-tab="lessons">Lessons</button>
+              <button data-tab="resources">Resources</button>
+              <button data-tab="quiz">Quiz</button>
+            </div>
+
+            <div id="tab-content">
+              <div id="lessons" class="tab active">
+                <div class="lesson-list" id="lessons-list">
+                  <div class="lesson" data-idx="1">
+                    <div style="width:10px; height:10px; background:var(--accent); border-radius:50%"></div>
+                    <div>
+                      <div style="font-weight:600">1. Pengenalan UI</div>
+                      <div style="font-size:13px; color:var(--muted)">Konsep, contoh & sejarah</div>
+                    </div>
+                    <div class="time">05:12</div>
+                  </div>
+                  <div class="lesson" data-idx="2">
+                    <div style="width:10px; height:10px; background:#e5e7eb; border-radius:50%"></div>
+                    <div>
+                      <div style="font-weight:600">2. Prinsip Desain</div>
+                      <div style="font-size:13px; color:var(--muted)">Alignment, hierarchy, contrast</div>
+                    </div>
+                    <div class="time">09:20</div>
+                  </div>
+                  <div class="lesson" data-idx="3">
+                    <div style="width:10px; height:10px; background:#e5e7eb; border-radius:50%"></div>
+                    <div>
+                      <div style="font-weight:600">3. Warna & Tipografi</div>
+                      <div style="font-size:13px; color:var(--muted)">Pemilihan palet & font</div>
+                    </div>
+                    <div class="time">07:45</div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="resources" class="tab" style="display:none">
+                <div style="display:flex; flex-direction:column; gap:10px; margin-top:12px">
+                  <div class="resource"><strong>Slide Modul 1</strong><span style="margin-left:auto;color:var(--muted)">PDF</span></div>
+                  <div class="resource"><strong>Assets (SVG, PNG)</strong><span style="margin-left:auto;color:var(--muted)">ZIP</span></div>
+                </div>
+              </div>
+
+              <div id="quiz" class="tab" style="display:none">
+                <div style="margin-top:12px">
+                  <div style="font-weight:700">Quiz: Dasar Desain</div>
+                  <div style="margin-top:8px; color:var(--muted)">3 soal • 10 menit</div>
+                  <button id="startQuiz" style="margin-top:12px; padding:10px 14px; border-radius:8px; border:0; background:var(--accent); color:#fff; cursor:pointer">Mulai Quiz</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside>
+          <div class="panel">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px">
+              <div style="font-weight:700">Course Info</div>
+              <div style="color:var(--muted); font-size:13px">Level: Pemula</div>
+            </div>
+            <div style="font-size:14px; color:var(--muted)">Durasi: 2 jam • Bahasa: Indonesia</div>
+
+            <div style="margin-top:12px; font-weight:700">Upcoming</div>
+            <div style="margin-top:8px; color:var(--muted); font-size:13px">Live Q&A • Jumat, 15:00</div>
+
+            <div style="margin-top:14px">
+              <button id="markComplete" style="width:100%; padding:10px; border-radius:8px; border:0; background:#10b981; color:#fff; cursor:pointer">Tandai Selesai</button>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-top:12px">
+            <div style="font-weight:700">Catatan Cepat</div>
+            <textarea id="notes" placeholder="Catatan tentang materi..." style="width:100%; margin-top:8px; height:110px; padding:10px; border-radius:8px; border:1px solid #e5e7eb"></textarea>
+          </div>
+        </aside>
+      </section>
+
+      <footer>
+        © 2025 eLearning • Buat tampilan cepat untuk prototipe.
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // Tab switching
+    document.querySelectorAll('.tabs button').forEach(b=>{
+      b.addEventListener('click', ()=> {
+        document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));
+        b.classList.add('active');
+        const tab = b.dataset.tab;
+        document.querySelectorAll('.tab').forEach(t=> t.style.display='none');
+        document.getElementById(tab).style.display = 'block';
+      });
+    });
+
+    // Lesson click -> simulate loading video/content
+    document.querySelectorAll('.lesson').forEach(l=>{
+      l.addEventListener('click', ()=> {
+        document.querySelectorAll('.lesson').forEach(x=>{
+          x.style.background = '';
+        });
+        l.style.background = '#eef2ff';
+        const title = l.querySelector('div:nth-child(2) > div').innerText;
+        const time = l.querySelector('.time').innerText;
+        const video = document.getElementById('video');
+        video.innerText = title + " • " + time;
+      });
+    });
+
+    // Mark complete -> example progress increase
+    document.getElementById('markComplete').addEventListener('click', ()=>{
+      const prog = document.querySelector('.course-list .progress i');
+      let cur = parseInt(prog.style.width || '58%');
+      cur = isNaN(cur) ? 58 : parseInt(cur);
+      cur = Math.min(100, cur + 10);
+      prog.style.width = cur + '%';
+      alert('Progress diperbarui: ' + cur + '%');
+    });
+
+    // Start quiz
+    document.getElementById('startQuiz').addEventListener('click', ()=> {
+      alert('Mulai quiz — buat fitur quiz untuk melanjutkan prototipe.');
+    });
+  </script>
+</body>
+</html>

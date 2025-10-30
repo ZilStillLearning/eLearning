@@ -1,0 +1,85 @@
+{
+  "students": [
+    {
+      "id": "s001",
+      "nama": "Ahmad Suryanto",
+      "npm": "21032001",
+      "email": "ahmad.suryanto@example.com",
+      "jurusan": "Teknik Informatika",
+      "tahunAngkatan": 2021,
+      "status": "aktif",
+      "courses": [
+        { "courseId": "design-basics", "title": "Design Basics", "progress": 58 },
+        { "courseId": "js-intro", "title": "JavaScript Intros", "progress": 24 }
+      ],
+      "notes": "Suka belajar malam; butuh reminder tugas."
+    },
+    {
+      "id": "s002",
+      "nama": "Rina Putri",
+      "npm": "21032002",
+      "email": "rina.putri@example.com",
+      "jurusan": "Desain Komunikasi Visual",
+      "tahunAngkatan": 2021,
+      "status": "aktif",
+      "courses": [
+        { "courseId": "design-basics", "title": "Design Basics", "progress": 85 }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "s003",
+      "nama": "Budi Hartono",
+      "npm": "20021045",
+      "email": "budi.hartono@example.com",
+      "jurusan": "Sistem Informasi",
+      "tahunAngkatan": 2020,
+      "status": "cuti",
+      "courses": [
+        { "courseId": "js-intro", "title": "JavaScript Intros", "progress": 40 }
+      ],
+      "notes": "Cuti semester depan."
+    },
+    {
+      "id": "s004",
+      "nama": "Nur Aisyah",
+      "npm": "22011078",
+      "email": "nur.aisyah@example.com",
+      "jurusan": "Manajemen",
+      "tahunAngkatan": 2022,
+      "status": "aktif",
+      "courses": [
+        { "courseId": "design-basics", "title": "Design Basics", "progress": 12 },
+        { "courseId": "js-intro", "title": "JavaScript Intros", "progress": 0 }
+      ],
+      "notes": "Ingin akses materi tambahan tentang tipografi."
+    },
+    {
+      "id": "s005",
+      "nama": "Fajar Nugraha",
+      "npm": "21032015",
+      "email": "fajar.nugraha@example.com",
+      "jurusan": "Teknik Elektro",
+      "tahunAngkatan": 2021,
+      "status": "aktif",
+      "courses": [
+        { "courseId": "js-intro", "title": "JavaScript Intros", "progress": 60 }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "s006",
+      "nama": "Siti Rahma",
+      "npm": "23033009",
+      "email": "siti.rahma@example.com",
+      "jurusan": "Teknik Informatika",
+      "tahunAngkatan": 2023,
+      "status": "aktif",
+      "courses": [
+        { "courseId": "design-basics", "title": "Design Basics", "progress": 0 },
+        { "courseId": "js-intro", "title": "JavaScript Intros", "progress": 5 }
+      ],
+      "notes": "Prefers Bahasa Indonesia resources."
+    }
+  ]
+}
